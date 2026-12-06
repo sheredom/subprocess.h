@@ -1900,9 +1900,8 @@ FILE *subprocess_stdout(const struct subprocess_s *const process) {
 FILE *subprocess_stderr(const struct subprocess_s *const process) {
   if (process->stdout_file != process->stderr_file) {
     return process->stderr_file;
-  } else {
-    return SUBPROCESS_NULL;
   }
+  return SUBPROCESS_NULL;
 }
 
 int subprocess_join(struct subprocess_s *const process,
