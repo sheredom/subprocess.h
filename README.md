@@ -156,6 +156,13 @@ Then you must use the `subprocess_read_stdout` and `subprocess_read_stderr`
 helper functions to do any reading from either pipe. Note that these calls _may_
 block if there isn't any data ready to be read.
 
+For reads that return immediately when no data is available, combine
+`subprocess_option_enable_async` with `subprocess_option_enable_async_no_wait`
+when creating the process. In this mode, a return value of `0` can mean that no
+bytes are available yet, not necessarily that the process has finished. The
+no-wait option requires the asynchronous option; specifying it alone returns
+`subprocess_error_invalid_options`.
+
 ### Using a Custom Process Environment
 
 The `subprocess_create_ex` entry-point contains an additional argument
